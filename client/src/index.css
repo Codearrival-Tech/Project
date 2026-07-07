@@ -1,3 +1,272 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+  --primary: #ff8a3d;
+  --primary-hover: #f97316;
+  --secondary: #ffa95a;
+  --light-orange: #ffd4a8;
+  --bg: #fff8f2;
+  --surface: #fffdfb;
+  --surface-strong: #ffffff;
+  --section: #fdf2e7;
+  --border: #f3e5d7;
+  --text: #1f2937;
+  --text-light: #6b7280;
+  --muted: #9ca3af;
+  --success: #4caf50;
+  --success-soft: rgba(76, 175, 80, 0.14);
+  --warning: #f59e0b;
+  --warning-soft: rgba(245, 158, 11, 0.14);
+  --primary-soft: rgba(255, 138, 61, 0.12);
+  --primary-soft-strong: rgba(255, 138, 61, 0.18);
+  --white: #ffffff;
+  --review-section-bg: #1f2937;
+  --review-section-text: #ffffff;
+  --review-card-bg: #ffffff;
+  --review-card-text: #111827;
+  --review-card-muted: #6b7280;
+  --review-badge-bg: rgba(76, 175, 80, 0.14);
+  --review-badge-text: #4caf50;
+  --shadow-color: rgba(255, 138, 61, 0.18);
+  --radius-sm: 12px;
+  --radius: 18px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --shadow-sm: 0 6px 20px rgba(255, 138, 61, 0.08);
+  --shadow-md: 0 12px 35px rgba(255, 138, 61, 0.1);
+  --shadow-lg: 0 20px 50px rgba(255, 138, 61, 0.18);
+  --transition: 0.3s ease;
+  --hero-gradient: linear-gradient(135deg, #fff8f2 0%, #fff4eb 35%, #ffe9d6 100%);
+  --button-gradient: linear-gradient(90deg, #ff8a3d, #ffa95a);
+  --button-hover: linear-gradient(90deg, #f97316, #ff8a3d);
+  --card-gradient: linear-gradient(180deg, #ffffff, #fff7ef);
+}
+
+.dark {
+  --bg: #111827;
+  --surface: #1f2937;
+  --surface-strong: #111827;
+  --section: #1f2937;
+  --border: rgba(255, 255, 255, 0.08);
+  --text: #f9fafb;
+  --text-light: #d1d5db;
+  --muted: #9ca3af;
+  --shadow-color: rgba(255, 138, 61, 0.2);
+  --success-soft: rgba(76, 175, 80, 0.2);
+  --warning-soft: rgba(245, 158, 11, 0.2);
+  --primary-soft: rgba(255, 138, 61, 0.2);
+  --primary-soft-strong: rgba(255, 138, 61, 0.24);
+  --hero-gradient: linear-gradient(135deg, #111827 0%, #1f2937 45%, #111827 100%);
+  --card-gradient: linear-gradient(180deg, rgba(31, 41, 55, 0.96), rgba(17, 24, 39, 0.98));
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--hero-gradient);
+  color: var(--text);
+  transition: background var(--transition), color var(--transition);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.theme-shell {
+  min-height: 100vh;
+  background: var(--hero-gradient);
+  color: var(--text);
+}
+
+.theme-section {
+  background: transparent;
+}
+
+.theme-card {
+  background: var(--card-gradient);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+  border-radius: var(--radius-lg);
+}
+
+.theme-card-soft {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  border-radius: var(--radius-lg);
+}
+
+.theme-gallery-dogs {
+  background: linear-gradient(135deg, var(--light-orange) 0%, var(--primary-soft-strong) 100%);
+}
+
+.theme-gallery-salon {
+  background: linear-gradient(135deg, var(--warning-soft) 0%, var(--surface) 100%);
+}
+
+.theme-gallery-spa {
+  background: linear-gradient(135deg, var(--success-soft) 0%, var(--section) 100%);
+}
+
+.theme-gallery-cats {
+  background: linear-gradient(135deg, var(--surface-strong) 0%, var(--section) 100%);
+}
+
+.theme-gallery-circle-dogs {
+  background: var(--primary);
+}
+
+.theme-gallery-circle-salon {
+  background: var(--warning);
+}
+
+.theme-gallery-circle-spa {
+  background: var(--success);
+}
+
+.theme-gallery-circle-cats {
+  background: var(--secondary);
+}
+
+.theme-member-gradient {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+}
+
+.theme-card-dark {
+  background: linear-gradient(135deg, rgba(17, 24, 39, 0.96), rgba(31, 41, 55, 0.92));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: var(--shadow-lg);
+  border-radius: var(--radius-lg);
+}
+
+.theme-button {
+  background: var(--button-gradient);
+  color: var(--white);
+  border-radius: var(--radius);
+  box-shadow: 0 15px 40px rgba(255, 138, 61, 0.25);
+  transition: transform var(--transition), box-shadow var(--transition), filter var(--transition);
+}
+
+.theme-button:hover {
+  background: var(--button-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 18px 45px rgba(255, 138, 61, 0.3);
+}
+
+.theme-button-secondary {
+  background: var(--surface-strong);
+  color: var(--primary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.theme-button-secondary:hover {
+  color: var(--primary-hover);
+  border-color: var(--primary);
+  transform: translateY(-2px);
+}
+
+.theme-floating-action {
+  background: var(--button-gradient);
+  color: var(--white);
+  border-radius: 999px;
+  box-shadow: var(--shadow-lg);
+  transition: transform var(--transition), box-shadow var(--transition), filter var(--transition);
+}
+
+.theme-floating-action:hover {
+  background: var(--button-hover);
+  transform: translateY(-2px) scale(1.04);
+}
+
+.theme-input {
+  background: var(--surface-strong);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.theme-input::placeholder {
+  color: var(--muted);
+}
+
+.theme-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(255, 138, 61, 0.12);
+}
+
+.theme-badge {
+  background: rgba(255, 138, 61, 0.12);
+  color: var(--primary);
+  border: 1px solid rgba(255, 138, 61, 0.18);
+  border-radius: 999px;
+}
+
+.theme-pill {
+  background: var(--surface-strong);
+  color: var(--text-light);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+
+.theme-heading {
+  color: var(--text);
+}
+
+.theme-subtitle {
+  color: var(--text-light);
+}
+
+.theme-muted {
+  color: var(--muted);
+}
+
+.theme-divider {
+  background: var(--border);
+}
+
+.theme-icon-shell {
+  background: rgba(255, 138, 61, 0.12);
+  color: var(--primary);
+  border: 1px solid rgba(255, 138, 61, 0.16);
+}
+
+.theme-icon-shell-soft {
+  background: var(--surface-strong);
+  color: var(--primary);
+  border: 1px solid var(--border);
+}
+
+.theme-hero-visual {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  border-radius: 48px;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.theme-illustration-card {
+  background: var(--surface-strong);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  border-radius: 32px;
+}
+
+.theme-link {
+  color: var(--primary);
+  transition: color var(--transition);
+}
+
+.theme-link:hover {
+  color: var(--primary-hover);
+}

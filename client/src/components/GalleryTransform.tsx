@@ -5,78 +5,58 @@ type FilterCategory = 'All' | 'Dogs' | 'Cats' | 'Spa' | 'Salon';
 interface BentoCard {
   id: number;
   category: Exclude<FilterCategory, 'All'>;
-  cardBg: string;
-  circleBg: string;
-  aspectClass: string; // Controls individual card heights for the staggered shape
+  cardClass: string;
+  circleClass: string;
+  aspectClass: string;
 }
 
 export const GalleryTransform: React.FC = () => {
-  // 1. Active Category Filter State
   const [activeFilter, setActiveFilter] = useState<FilterCategory>('All');
 
-  // 2. Exact Shape Layout Mapping (Ordered Column-by-Column for Masonry Flow)
   const galleryItems: BentoCard[] = [
-    // Column 1 Shapes
-    { id: 1, category: 'Dogs',  cardBg: 'bg-[#fee4c9] dark:bg-amber-950/20', circleBg: 'bg-[#fb9e57]', aspectClass: 'aspect-[4/3]' },
-    { id: 2, category: 'Salon', cardBg: 'bg-[#f4ebd9] dark:bg-yellow-950/20', circleBg: 'bg-[#dfceb3]', aspectClass: 'aspect-square' },
-    { id: 3, category: 'Spa',   cardBg: 'bg-[#e5f8ed] dark:bg-emerald-950/20', circleBg: 'bg-[#73ca94]', aspectClass: 'aspect-[4/3]' },
-
-    // Column 2 Shapes
-    { id: 4, category: 'Dogs',  cardBg: 'bg-[#fbece0] dark:bg-orange-950/20', circleBg: 'bg-[#fcb880]', aspectClass: 'aspect-square' },
-    { id: 5, category: 'Cats',  cardBg: 'bg-[#fff5ee] dark:bg-orange-950/10', circleBg: 'bg-[#fca265]', aspectClass: 'aspect-[4/5]' }, // Tall center-left
-    { id: 6, category: 'Cats',  cardBg: 'bg-[#fbece0] dark:bg-orange-950/20', circleBg: 'bg-[#fcb880]', aspectClass: 'aspect-square' },
-
-    // Column 3 Shapes
-    { id: 7, category: 'Spa',   cardBg: 'bg-[#e5f8ed] dark:bg-emerald-950/20', circleBg: 'bg-[#73ca94]', aspectClass: 'aspect-[4/3]' },
-    { id: 8, category: 'Dogs',  cardBg: 'bg-[#fee4c9] dark:bg-amber-950/20', circleBg: 'bg-[#fba262]', aspectClass: 'aspect-square' },
-    { id: 9, category: 'Salon', cardBg: 'bg-[#f4ebd9] dark:bg-yellow-950/20', circleBg: 'bg-[#dfceb3]', aspectClass: 'aspect-[4/3]' },
-
-    // Column 4 Shapes
-    { id: 10, category: 'Salon', cardBg: 'bg-[#f4ebd9] dark:bg-yellow-950/20', circleBg: 'bg-[#dfceb3]', aspectClass: 'aspect-[4/5]' }, // Tall right
-    { id: 11, category: 'Spa',   cardBg: 'bg-[#e5f8ed] dark:bg-emerald-950/20', circleBg: 'bg-[#73ca94]', aspectClass: 'aspect-[4/3]' },
-    { id: 12, category: 'Dogs',  cardBg: 'bg-[#fee4c9] dark:bg-amber-950/20', circleBg: 'bg-[#fb9e57]', aspectClass: 'aspect-[4/3]' },
+    { id: 1, category: 'Dogs', cardClass: 'theme-gallery-dogs', circleClass: 'theme-gallery-circle-dogs', aspectClass: 'aspect-[4/3]' },
+    { id: 2, category: 'Salon', cardClass: 'theme-gallery-salon', circleClass: 'theme-gallery-circle-salon', aspectClass: 'aspect-square' },
+    { id: 3, category: 'Spa', cardClass: 'theme-gallery-spa', circleClass: 'theme-gallery-circle-spa', aspectClass: 'aspect-[4/3]' },
+    { id: 4, category: 'Dogs', cardClass: 'theme-gallery-dogs', circleClass: 'theme-gallery-circle-dogs', aspectClass: 'aspect-square' },
+    { id: 5, category: 'Cats', cardClass: 'theme-gallery-cats', circleClass: 'theme-gallery-circle-cats', aspectClass: 'aspect-[4/5]' },
+    { id: 6, category: 'Cats', cardClass: 'theme-gallery-cats', circleClass: 'theme-gallery-circle-cats', aspectClass: 'aspect-square' },
+    { id: 7, category: 'Spa', cardClass: 'theme-gallery-spa', circleClass: 'theme-gallery-circle-spa', aspectClass: 'aspect-[4/3]' },
+    { id: 8, category: 'Dogs', cardClass: 'theme-gallery-dogs', circleClass: 'theme-gallery-circle-dogs', aspectClass: 'aspect-square' },
+    { id: 9, category: 'Salon', cardClass: 'theme-gallery-salon', circleClass: 'theme-gallery-circle-salon', aspectClass: 'aspect-[4/3]' },
+    { id: 10, category: 'Salon', cardClass: 'theme-gallery-salon', circleClass: 'theme-gallery-circle-salon', aspectClass: 'aspect-[4/5]' },
+    { id: 11, category: 'Spa', cardClass: 'theme-gallery-spa', circleClass: 'theme-gallery-circle-spa', aspectClass: 'aspect-[4/3]' },
+    { id: 12, category: 'Dogs', cardClass: 'theme-gallery-dogs', circleClass: 'theme-gallery-circle-dogs', aspectClass: 'aspect-[4/3]' }
   ];
 
   const categories: FilterCategory[] = ['All', 'Dogs', 'Cats', 'Spa', 'Salon'];
 
-  // 3. Category Filter Logic
-  const filteredItems = activeFilter === 'All'
-    ? galleryItems
-    : galleryItems.filter(item => item.category === activeFilter);
+  const filteredItems = activeFilter === 'All' ? galleryItems : galleryItems.filter((item) => item.category === activeFilter);
 
   return (
-    <section id="gallery" className="w-full bg-[#fffcf7] dark:bg-gray-950 py-16 transition-colors duration-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* --- Header Section --- */}
-        <div className="text-center max-w-2xl mx-auto space-y-3 mb-10">
+    <section id="gallery" className="w-full bg-[color:var(--bg)] py-16 transition-colors duration-200">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto mb-10 max-w-2xl space-y-3 text-center">
           <div className="inline-flex items-center gap-2">
-            <span className="w-4 h-0.5 bg-[#f3a061]" />
-            <span className="text-[11px] uppercase tracking-[0.25em] font-black text-[#f3a061]">
-              Transformations
-            </span>
-            <span className="w-4 h-0.5 bg-[#f3a061]" />
+            <span className="h-0.5 w-4 bg-[color:var(--primary)]" />
+            <span className="text-[11px] font-black uppercase tracking-[0.25em] text-[color:var(--primary)]">Transformations</span>
+            <span className="h-0.5 w-4 bg-[color:var(--primary)]" />
           </div>
-          
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-gray-950 dark:text-white tracking-tight">
-            Before & after
-          </h2>
-          
-          <p className="text-gray-400 dark:text-gray-500 text-sm sm:text-base font-medium max-w-md mx-auto">
+
+          <h2 className="text-3xl font-black tracking-tight text-[color:var(--text)] sm:text-4xl lg:text-5xl">Before & after</h2>
+          <p className="mx-auto max-w-md text-sm font-medium text-[color:var(--muted)] sm:text-base">
             A glimpse of the happy, fluffy results our groomers deliver every day.
           </p>
         </div>
 
-        {/* --- Filter Navigation Tabs --- */}
-        <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-12">
+        <div className="mb-12 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
           {categories.map((category) => (
             <button
               key={category}
               onClick={() => setActiveFilter(category)}
-              className={`px-5 py-2 rounded-full font-bold text-sm tracking-wide transition-all ${
+              className={`rounded-full px-5 py-2 text-sm font-bold tracking-wide transition-all ${
                 activeFilter === category
-                  ? 'bg-gray-900 dark:bg-gray-100 text-white dark:text-gray-900 shadow-sm'
-                  : 'bg-white dark:bg-gray-900 text-gray-600 dark:text-gray-400 border border-gray-100 dark:border-gray-800 hover:bg-gray-50'
+                  ? 'bg-[color:var(--text)] text-[color:var(--white)] shadow-sm'
+                  : 'border border-[color:var(--border)] bg-[color:var(--surface)] text-[color:var(--text-light)] hover:bg-[color:var(--section)]'
               }`}
             >
               {category}
@@ -84,21 +64,16 @@ export const GalleryTransform: React.FC = () => {
           ))}
         </div>
 
-        {/* --- Exact Shape Masonry Bento Grid Layout --- */}
-        <div className="columns-1 sm:columns-2 lg:columns-4 gap-6 space-y-6 [column-fill:_balance]">
+        <div className="columns-1 gap-6 space-y-6 sm:columns-2 lg:columns-4 [column-fill:_balance]">
           {filteredItems.map((item) => (
             <div
               key={item.id}
-              className={`break-inside-avoid w-full ${item.cardBg} ${item.aspectClass} rounded-[32px] relative flex items-center justify-center overflow-hidden transition-all duration-300 transform hover:scale-[1.02] hover:shadow-md p-6 animate-in fade-in-40 zoom-in-95 duration-200`}
+              className={`break-inside-avoid relative flex w-full items-center justify-center overflow-hidden rounded-[32px] p-6 transition-all duration-300 hover:scale-[1.02] hover:shadow-md ${item.cardClass} ${item.aspectClass}`}
             >
-              {/* Perfectly Proportioned Centered Circle */}
-              <div 
-                className={`${item.circleBg} w-[54%] aspect-square rounded-full shadow-inner opacity-90 transition-transform duration-300 hover:scale-105`} 
-              />
+              <div className={`aspect-square w-[54%] rounded-full opacity-90 shadow-inner transition-transform duration-300 hover:scale-105 ${item.circleClass}`} />
             </div>
           ))}
         </div>
-
       </div>
     </section>
   );
